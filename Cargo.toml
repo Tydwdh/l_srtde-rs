@@ -4,11 +4,11 @@ version = "0.2.0"
 edition = "2024"
 rust-version = "1.85"
 license = "MIT"
-description = "Rust implementation of the L-SRTDE algorithm for large-scale global optimization."
+description = "Rust implementation of Linear population size reduction Success RaTe-based adaptive Differential Evolution (L-SRTDE)."
 repository = "https://github.com/Tydwdh/l_srtde-rs"
 readme = "README.md"
 documentation = "https://docs.rs/l_srtde"
-keywords = ["optimization", "evolutionary", "metaheuristic", "lsgo", "parallel"]
+keywords = ["optimization", "evolutionary", "metaheuristic", "numerical", "parallel"]
 categories = ["algorithms", "mathematics", "science"]
 
 [lib]
@@ -16,9 +16,23 @@ crate-type = ["rlib", "cdylib"]
 
 [dependencies]
 rand = "0.10.1"
-rand_distr = "0.6.0"
 rayon = "1.11.0"
+
+[dev-dependencies]
+rand_distr = "0.6.0"
 
 [[bench]]
 name = "throughput"
 harness = false
+
+[[bench]]
+name = "ablation"
+harness = false
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+
+[profile.bench]
+lto = "thin"
+codegen-units = 1
