@@ -33,7 +33,7 @@ If you use the algorithm or this code in research, cite the original paper:
 
 ```toml
 [dependencies]
-l_srtde = "0.2.0"
+l_srtde = "0.3.0"
 ```
 
 ## Quick Start

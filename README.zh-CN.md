@@ -25,7 +25,7 @@ Rust 项目中直接使用：
 
 ```toml
 [dependencies]
-l_srtde = "0.2.0"
+l_srtde = "0.3.0"
 ```
 
 ## Rust 快速开始
